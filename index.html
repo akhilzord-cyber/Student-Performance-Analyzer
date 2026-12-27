@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPulse AI — Student Performance Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ========== TOAST NOTIFICATIONS ========== -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ========== AUTH SCREEN ========== -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-shell">
+      <div class="auth-hero">
+        <div class="brand-mark brand-mark-lg">
+          <span class="brand-icon" aria-hidden="true">✦</span>
+          <div>
+            <h1>EduPulse <span>AI</span></h1>
+            <p class="brand-tag">Student Performance Analyzer & Smart Coach</p>
+          </div>
+        </div>
+        <h2 class="hero-headline">Turn raw marks into clear insights &amp; a winning study plan.</h2>
+        <p class="hero-sub">
+          Track scores across 130+ subjects (or type your own), visualize strengths and weak spots,
+          calculate exact totals, averages &amp; percentages, and get a personalized AI study timetable that saves to your account.
+        </p>
+
+        <div class="hero-features">
+          <div class="hero-feat">
+            <span class="feat-dot feat-emerald"></span>
+            <div>
+              <strong>Saved Student Accounts</strong>
+              <span>Register once, log back in anytime with your marks &amp; history.</span>
+            </div>
+          </div>
+          <div class="hero-feat">
+            <span class="feat-dot feat-indigo"></span>
+            <div>
+              <strong>130+ Subjects + Custom Search</strong>
+              <span>Instant lookup for Total, Average, and Percentage per subject.</span>
+            </div>
+          </div>
+          <div class="hero-feat">
+            <span class="feat-dot feat-amber"></span>
+            <div>
+              <strong>AI Assistant &amp; Smart Timetable</strong>
+              <span>Offline-ready coach builds weekly schedules focused on weak subjects.</span>
+            </div>
+          </div>
+          <div class="hero-feat">
+            <span class="feat-dot feat-rose"></span>
+            <div>
+              <strong>What-If Simulator &amp; PDF Report</strong>
+              <span>Simulate target scores and print a polished report card in one click.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form">
+          <div class="field">
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" type="email" placeholder="you@college.edu" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Enter password" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In to Dashboard</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form hidden">
+          <div class="field">
+            <label for="regName">Full Name</label>
+            <input id="regName" type="text" placeholder="e.g., Diya Nair" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="regRoll">Roll No. (optional)</label>
+              <input id="regRoll" type="text" placeholder="CS2026-015" />
+            </div>
+            <div class="field">
+              <label for="regDept">Stream / Dept</label>
+              <input id="regDept" type="text" placeholder="B.Tech CSE / +2 Science" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email Address</label>
+            <input id="regEmail" type="email" placeholder="you@college.edu" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <input id="regPassword" type="password" placeholder="At least 4 characters" required minlength="4" autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Free Student Account</button>
+        </form>
+
+        <div class="auth-divider"><span>for exhibition judges &amp; visitors</span></div>
+        <button id="demoLoginBtn" type="button" class="btn btn-demo btn-block">
+          <span>🚀 Try Demo Student (Aarav Menon)</span>
+        </button>
+        <p class="auth-footnote">
+          Preloaded with 2 exams, 8 CS subjects, weak-area detection &amp; AI guidance. All data is saved locally with SHA-256 salted password hashing — works 100% offline!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN APPLICATION SHELL ========== -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-mark">
+          <span class="brand-icon" aria-hidden="true">✦</span>
+          <div>
+            <div class="brand-name">EduPulse <span>AI</span></div>
+            <div class="brand-sub">Performance Analyzer</div>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-ico">📊</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="marks">
+          <span class="nav-ico">📝</span><span>Marks &amp; Subjects</span>
+        </button>
+        <button class="nav-item" data-view="lookup">
+          <span class="nav-ico">🔎</span><span>Result Lookup</span>
+        </button>
+        <button class="nav-item" data-view="assistant">
+          <span class="nav-ico">🤖</span><span>AI Assistant</span>
+        </button>
+        <button class="nav-item" data-view="timetable">
+          <span class="nav-ico">📅</span><span>Study Timetable</span>
+        </button>
+        <button class="nav-item" data-view="simulator">
+          <span class="nav-ico">🎯</span><span>What-If Simulator</span>
+        </button>
+        <button class="nav-item" data-view="report">
+          <span class="nav-ico">📄</span><span>Report Card</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ai-status-pill" id="aiStatusPill" title="Click to configure optional live Gemini API key">
+          <span class="status-dot"></span>
+          <span id="aiStatusLabel">Smart Offline AI Ready</span>
+        </div>
+        <div class="user-card">
+          <div class="user-avatar" id="sidebarAvatar">A</div>
+          <div class="user-meta">
+            <strong id="sidebarUserName">Student</strong>
+            <span id="sidebarUserMeta">Roll No.</span>
+          </div>
+          <button id="logoutBtn" class="icon-btn" title="Sign Out" aria-label="Sign out">↪</button>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuBtn" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+          <div>
+            <h2 id="viewTitle">Dashboard</h2>
+            <p id="viewSubtitle" class="topbar-sub">Your academic overview &amp; insights</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="global-search-wrap">
+            <span class="search-ico">🔍</span>
+            <input id="globalSearchInput" type="search" placeholder="Quick lookup any subject..." aria-label="Quick lookup subject" />
+          </div>
+          <button id="quickAddBtn" class="btn btn-primary btn-sm">+ Add Marks</button>
+          <button id="settingsBtn" class="icon-btn" title="Settings &amp; AI Key" aria-label="Open settings">⚙</button>
+          <button id="themeToggleBtn" class="icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌙</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ========== VIEW: DASHBOARD ========== -->
+        <section id="view-dashboard" class="view active">
+          <div id="demoBanner" class="demo-banner hidden">
+            <div>
+              <strong>Exhibition Demo Mode:</strong> Viewing sample student <strong>Aarav Menon</strong> (B.Tech CS).
+              Add marks, test AI chat, or generate a study timetable!
+            </div>
+            <div class="demo-banner-actions">
+              <button id="resetDemoBtn" class="btn btn-ghost btn-sm">Reset Sample</button>
+              <button id="switchAccountBtn" class="btn btn-outline btn-sm">Create Your Account</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Subject-wise Performance</h3>
+                  <p class="card-sub">Hover any bar for total, average, attendance &amp; trend</p>
+                </div>
+                <div class="segmented">
+                  <select id="dashExamFilter" class="select-sm" aria-label="Filter dashboard by exam">
+                    <option value="ALL">All Exams Combined</option>
+                  </select>
+                  <select id="dashSortSelect" class="select-sm" aria-label="Sort bars">
+                    <option value="pct">By Score</option>
+                    <option value="alpha">A–Z</option>
+                  </select>
+                </div>
+              </div>
+              <div id="dashBarChart" class="chart-box"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Grade Distribution</h3>
+                  <p class="card-sub">How your subjects spread across tiers</p>
+                </div>
+              </div>
+              <div id="dashDonutChart" class="chart-box"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card highlight-card highlight-best">
+              <div class="card-head">
+                <div>
+                  <h3>🏆 Best / Strongest Marks</h3>
+                  <p class="card-sub">Your top-performing subjects</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="lookup">View All</button>
+              </div>
+              <div id="bestSubjectsList" class="subject-rank-list"></div>
+            </div>
+
+            <div class="card highlight-card highlight-weak">
+              <div class="card-head">
+                <div>
+                  <h3>⚠️ Weak / Needs Attention</h3>
+                  <p class="card-sub">Focus here for the fastest grade boost</p>
+                </div>
+                <button class="btn btn-danger-soft btn-sm" id="boostWeakBtn">Build Timetable</button>
+              </div>
+              <div id="weakSubjectsList" class="subject-rank-list"></div>
+            </div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Exam-to-Exam Progress Trend</h3>
+                  <p class="card-sub">Track growth across unit tests, midterms &amp; finals</p>
+                </div>
+              </div>
+              <div id="dashTrendChart" class="chart-box"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Strengths Radar</h3>
+                  <p class="card-sub">Visual balance across top subjects</p>
+                </div>
+              </div>
+              <div id="dashRadarChart" class="chart-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: MARKS & SUBJECTS ========== -->
+        <section id="view-marks" class="view">
+          <div class="grid-1-2">
+            <!-- Add/Edit Marks Form -->
+            <div class="card sticky-card">
+              <div class="card-head">
+                <div>
+                  <h3 id="markFormTitle">Add Subject Marks</h3>
+                  <p class="card-sub">Pick from 130+ subjects or type any custom name</p>
+                </div>
+              </div>
+
+              <form id="markForm" class="stack-form">
+                <input type="hidden" id="editingMarkId" value="" />
+
+                <div class="field">
+                  <label for="subjectCategoryFilter">Filter Subject Stream (optional)</label>
+                  <select id="subjectCategoryFilter">
+                    <option value="ALL">All Streams (130+ Subjects)</option>
+                  </select>
+                </div>
+
+                <div class="field combobox-field">
+                  <label for="subjectInput">Subject Name <span class="req">*</span></label>
+                  <input id="subjectInput" type="text" placeholder="Search or type any custom subject..." autocomplete="off" required />
+                  <div id="subjectDropdown" class="combobox-dropdown hidden" role="listbox"></div>
+                  <small class="field-hint" id="subjectHint">Not in the list? Just keep typing — custom subjects save automatically!</small>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="marksInput">Marks Obtained <span class="req">*</span></label>
+                    <input id="marksInput" type="number" step="0.01" min="0" placeholder="e.g., 78" required />
+                  </div>
+                  <div class="field">
+                    <label for="maxMarksInput">Max Marks <span class="req">*</span></label>
+                    <input id="maxMarksInput" type="number" step="1" min="1" value="100" required />
+                  </div>
+                </div>
+
+                <div class="live-preview-bar" id="markLivePreview">
+                  <span>Live Percentage: <strong id="previewPct">—</strong></span>
+                  <span id="previewGrade" class="badge">Enter marks</span>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="examInput">Exam / Term</label>
+                    <input id="examInput" list="examPresetsList" placeholder="Midterm Exam" value="Midterm Exam" />
+                    <datalist id="examPresetsList"></datalist>
+                  </div>
+                  <div class="field">
+                    <label for="attendanceInput">Attendance %</label>
+                    <input id="attendanceInput" type="number" min="0" max="100" placeholder="Optional" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="dateInput">Exam Date</label>
+                  <input id="dateInput" type="date" />
+                </div>
+
+                <div class="form-btn-row">
+                  <button type="submit" id="saveMarkBtn" class="btn btn-primary btn-block">Save Mark</button>
+                  <button type="button" id="cancelEditBtn" class="btn btn-ghost hidden">Cancel</button>
+                </div>
+              </form>
+
+              <hr class="sep" />
+              <div class="bulk-tools">
+                <h4>Bulk CSV Import &amp; Export</h4>
+                <p class="card-sub">Upload a marks CSV (Subject, Marks, MaxMarks, Exam, Attendance).</p>
+                <div class="btn-row-wrap">
+                  <label class="btn btn-outline btn-sm file-btn">
+                    ⬆ Import CSV
+                    <input id="csvImportInput" type="file" accept=".csv,text/csv" hidden />
+                  </label>
+                  <button id="downloadCsvTemplateBtn" type="button" class="btn btn-ghost btn-sm">Sample CSV</button>
+                  <button id="exportCsvBtn" type="button" class="btn btn-ghost btn-sm">⬇ Export CSV</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Saved Marks Table -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Saved Marks Ledger</h3>
+                  <p class="card-sub" id="ledgerSummary">0 entries saved</p>
+                </div>
+                <div class="table-controls">
+                  <input id="tableSearchInput" type="search" class="input-sm" placeholder="Filter table..." />
+                  <select id="tableExamFilter" class="select-sm">
+                    <option value="ALL">All Exams</option>
+                  </select>
+                  <button id="clearAllMarksBtn" class="btn btn-danger-soft btn-sm">Clear All</button>
+                </div>
+              </div>
+
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Subject</th>
+                      <th>Exam</th>
+                      <th>Marks</th>
+                      <th>%</th>
+                      <th>Grade</th>
+                      <th>Att.</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="marksTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: RESULT LOOKUP ========== -->
+        <section id="view-lookup" class="view">
+          <div class="card lookup-hero">
+            <h3>🔎 Instant Subject &amp; Result Calculator</h3>
+            <p class="card-sub">Type any subject name (or multiple comma-separated subjects like <em>Math, Physics</em>) to instantly calculate Total Marks, Average, and Percentage.</p>
+            <div class="lookup-controls">
+              <input id="lookupSearchInput" type="search" class="lookup-input" placeholder="Search subject name (e.g., DBMS, Math, or custom subject)..." autocomplete="off" />
+              <select id="lookupExamFilter" class="lookup-select">
+                <option value="ALL">All Exams</option>
+              </select>
+              <button id="lookupClearBtn" type="button" class="btn btn-outline">Reset</button>
+            </div>
+            <div id="lookupQuickChips" class="chip-row"></div>
+          </div>
+
+          <div class="kpi-grid" id="lookupKpis"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 id="lookupResultsTitle">Matching Subject Results</h3>
+                <p class="card-sub" id="lookupResultsSub">Showing totals, averages, percentages, grades &amp; status</p>
+              </div>
+            </div>
+            <div id="lookupResultsGrid" class="lookup-cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: AI ASSISTANT ========== -->
+        <section id="view-assistant" class="view">
+          <div class="grid-2-1 ai-layout">
+            <div class="card chat-card">
+              <div class="card-head">
+                <div class="chat-header-info">
+                  <div class="ai-avatar">🤖</div>
+                  <div>
+                    <h3>EduPulse AI Study Coach</h3>
+                    <p class="card-sub" id="chatModeLabel">Analyzes your real saved marks • Offline-safe mode active</p>
+                  </div>
+                </div>
+                <button id="clearChatBtn" class="btn btn-ghost btn-sm">Clear Chat</button>
+              </div>
+
+              <div id="chatMessages" class="chat-messages"></div>
+
+              <div class="prompt-chips" id="promptChips">
+                <button type="button" class="chip">Analyze my overall performance</button>
+                <button type="button" class="chip">Which subjects are weak &amp; how to fix them?</button>
+                <button type="button" class="chip">How can I reach my target %?</button>
+                <button type="button" class="chip">Suggest a study timetable</button>
+                <button type="button" class="chip">Check my attendance impact</button>
+              </div>
+
+              <form id="chatForm" class="chat-input-row">
+                <input id="chatInput" type="text" placeholder="Ask anything about your marks, weak subjects, or study plan..." autocomplete="off" required />
+                <button type="submit" id="chatSendBtn" class="btn btn-primary">Send</button>
+              </form>
+            </div>
+
+            <div class="stack-col">
+              <div class="card">
+                <h3>Quick Insight Snapshot</h3>
+                <p class="card-sub">Live metrics fed into your AI coach</p>
+                <div id="aiSnapshotBox" class="snapshot-list"></div>
+                <button id="aiGoTimetableBtn" class="btn btn-primary btn-block mt-12">📅 Generate Weak-Subject Timetable</button>
+              </div>
+
+              <div class="card">
+                <h3>Smart Strategy Mode</h3>
+                <p class="card-sub">Works 100% offline with zero API key. Optionally add a Google Gemini API key in Settings for full LLM chat when online.</p>
+                <button id="openAiSettingsBtn" class="btn btn-outline btn-block mt-8">⚙ Configure AI Engine</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: STUDY TIMETABLE ========== -->
+        <section id="view-timetable" class="view">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>📅 AI Personalized Study Timetable</h3>
+                <p class="card-sub">Automatically allocates extra weekly time slots to your weaker subjects</p>
+              </div>
+              <div class="tt-progress-wrap" id="ttProgressBadge"></div>
+            </div>
+
+            <form id="timetableForm" class="tt-controls">
+              <div class="field">
+                <label for="ttHours">Daily Study Sessions (50 min each)</label>
+                <select id="ttHours">
+                  <option value="2">2 Sessions / day (~1.7 hrs)</option>
+                  <option value="3" selected>3 Sessions / day (~2.5 hrs)</option>
+                  <option value="4">4 Sessions / day (~3.3 hrs)</option>
+                  <option value="5">5 Sessions / day (~4.2 hrs)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ttPreference">Preferred Time Window</label>
+                <select id="ttPreference">
+                  <option value="morning">Early Morning Focus</option>
+                  <option value="afternoon">Afternoon Study</option>
+                  <option value="evening" selected>Evening Routine</option>
+                  <option value="balanced">Split Morning + Evening</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ttFocusMode">Priority Strategy</label>
+                <select id="ttFocusMode">
+                  <option value="weak-first" selected>Weak Subjects First (Recommended)</option>
+                  <option value="exam-sprint">Exam Revision Sprint</option>
+                  <option value="balanced">Balanced All Subjects</option>
+                </select>
+              </div>
+              <div class="field tt-btn-field">
+                <button type="submit" class="btn btn-primary">✨ Generate My Timetable</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="timetableAllocationCard" class="card hidden">
+            <div class="card-head">
+              <div>
+                <h3>Weekly Time Allocation (AI Priority Weights)</h3>
+                <p class="card-sub">Lower-scoring subjects automatically receive more study blocks</p>
+              </div>
+              <button id="printTimetableBtn" class="btn btn-outline btn-sm">🖨 Print Timetable</button>
+            </div>
+            <div id="ttAllocationBars" class="alloc-grid"></div>
+          </div>
+
+          <div id="timetableGrid" class="timetable-grid"></div>
+        </section>
+
+        <!-- ========== VIEW: WHAT-IF SIMULATOR ========== -->
+        <section id="view-simulator" class="view">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>🎯 Target Goal &amp; "What-If" Grade Simulator</h3>
+                <p class="card-sub">Drag any subject slider to see how improving weak marks boosts your overall Total, Average, Percentage &amp; GPA</p>
+              </div>
+              <div class="target-control">
+                <label for="simTargetInput">Target %:</label>
+                <input id="simTargetInput" type="number" min="40" max="100" value="85" class="input-sm target-num" />
+                <button id="simResetBtn" class="btn btn-ghost btn-sm">Reset to Current</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="simKpis"></div>
+            <div id="simSliders" class="sim-sliders-grid"></div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: REPORT CARD ========== -->
+        <section id="view-report" class="view">
+          <div class="report-toolbar no-print">
+            <div>
+              <h3>Printable Academic Report Card</h3>
+              <p class="card-sub">Clean PDF-ready summary including marks, charts, weak/best subjects &amp; AI study plan</p>
+            </div>
+            <div class="btn-row-wrap">
+              <button id="printReportBtn" class="btn btn-primary">🖨 Print / Save as PDF</button>
+              <button id="exportJsonBtn" class="btn btn-outline">⬇ Backup Account (JSON)</button>
+            </div>
+          </div>
+
+          <article id="reportCardSheet" class="report-sheet"></article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========== SETTINGS MODAL ========== -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-backdrop" data-close-modal="settingsModal"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="settingsTitle">Profile &amp; AI Settings</h3>
+        <button class="icon-btn" data-close-modal="settingsModal" aria-label="Close">✕</button>
+      </div>
+      <form id="settingsForm" class="stack-form">
+        <h4>Student Profile</h4>
+        <div class="field-row">
+          <div class="field">
+            <label for="setFullName">Full Name</label>
+            <input id="setFullName" type="text" required />
+          </div>
+          <div class="field">
+            <label for="setRollNo">Roll Number</label>
+            <input id="setRollNo" type="text" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="setDepartment">Department / Class</label>
+            <input id="setDepartment" type="text" />
+          </div>
+          <div class="field">
+            <label for="setTargetPct">Target Percentage (%)</label>
+            <input id="setTargetPct" type="number" min="40" max="100" value="85" />
+          </div>
+        </div>
+
+        <hr class="sep" />
+        <h4>AI Engine (Optional Online Upgrade)</h4>
+        <p class="card-sub">
+          Leave blank to use our built-in <strong>Smart Offline AI</strong> (recommended for college exhibitions with spotty Wi-Fi).
+          Paste a Google Gemini API key to enable live LLM replies with automatic offline fallback.
+        </p>
+        <div class="field">
+          <label for="setGeminiKey">Gemini API Key (optional)</label>
+          <input id="setGeminiKey" type="password" placeholder="AIza... (stored locally in this browser)" />
+        </div>
+        <div class="field">
+          <label for="setGeminiModel">Gemini Model</label>
+          <select id="setGeminiModel">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Recommended)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="settingsModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts (ordered cleanly for zero-build offline loading) -->
+  <script src="subjects.js"></script>
+  <script src="storage.js"></script>
+  <script src="charts.js"></script>
+  <script src="ai-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
