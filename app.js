@@ -312,7 +312,7 @@
       if (cat !== "ALL" && s.category !== cat) return false;
       if (!q) return true;
       return s.name.toLowerCase().includes(q) || s.category.toLowerCase().includes(q);
-    }).slice(0, 30);
+    }).slice(0, 60);
 
     const exact = window.SUBJECT_CATALOG.some((s) => s.name.toLowerCase() === q);
     let html = "";
@@ -563,8 +563,7 @@
         if (exam !== "ALL" && m.exam !== exam) return false;
         if (q && !m.subject.toLowerCase().includes(q) && !m.exam.toLowerCase().includes(q)) return false;
         return true;
-      })
-      .sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.updatedAt - a.updatedAt);
+      });
 
     $("ledgerSummary").textContent = `${filtered.length} of ${all.length} entries shown`;
 
