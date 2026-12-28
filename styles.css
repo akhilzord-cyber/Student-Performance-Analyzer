@@ -1396,3 +1396,275 @@ input:focus, select:focus, textarea:focus {
   .view { display: none !important; }
   .view.active { display: block !important; }
 }
+
+/* =========================================================
+   LIVE ANIMATIONS SYSTEM (GPU-accelerated & smooth)
+   ========================================================= */
+
+/* Keep main UI layered cleanly above drifting orbs */
+.auth-screen,
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(54px);
+  opacity: 0.62;
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 440px;
+  height: 440px;
+  top: -110px;
+  left: -90px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.72), rgba(79, 70, 229, 0.1) 70%);
+  animation: orbFloatA 16s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 420px;
+  height: 420px;
+  top: 8%;
+  right: -110px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.68), rgba(56, 189, 248, 0.08) 70%);
+  animation: orbFloatB 20s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 460px;
+  height: 460px;
+  bottom: -140px;
+  right: 12%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.58), rgba(16, 185, 129, 0.08) 70%);
+  animation: orbFloatC 22s ease-in-out infinite alternate;
+}
+
+.orb-4 {
+  width: 360px;
+  height: 360px;
+  bottom: -60px;
+  left: 6%;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.44), rgba(168, 85, 247, 0.08) 70%);
+  animation: orbFloatD 18s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] .orb {
+  opacity: 0.5;
+}
+
+@keyframes orbFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(90px, 60px, 0) scale(1.12); }
+  100% { transform: translate3d(40px, 120px, 0) scale(0.95); }
+}
+
+@keyframes orbFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-110px, 85px, 0) scale(1.08); }
+  100% { transform: translate3d(-45px, 170px, 0) scale(0.92); }
+}
+
+@keyframes orbFloatC {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-85px, -70px, 0) scale(1.14); }
+  100% { transform: translate3d(55px, -40px, 0) scale(0.96); }
+}
+
+@keyframes orbFloatD {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(100px, -65px, 0) scale(1.1); }
+  100% { transform: translate3d(35px, -110px, 0) scale(0.94); }
+}
+
+/* Gentle floating & breathing glow on logo badge */
+.brand-mark-lg .brand-icon {
+  animation: logoFloat 4.2s ease-in-out infinite, logoGlow 4.2s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes logoGlow {
+  0%, 100% { box-shadow: 0 8px 22px rgba(79, 70, 229, 0.34); }
+  50% { box-shadow: 0 14px 32px rgba(14, 165, 233, 0.5), 0 0 18px rgba(16, 185, 129, 0.32); }
+}
+
+/* Live radar pulse ring on AI Status dot */
+.status-dot {
+  position: relative;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 99px;
+  border: 2px solid currentColor;
+  opacity: 0;
+  animation: livePulse 2.2s ease-out infinite;
+}
+@keyframes livePulse {
+  0% { transform: scale(0.7); opacity: 0.75; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* Shimmer sweep on primary & demo buttons */
+.btn-primary,
+.btn-demo {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after,
+.btn-demo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+.btn-primary:hover::after,
+.btn-demo:hover::after {
+  left: 140%;
+}
+
+/* Smooth hover elevation on interactive glass tiles */
+.hero-feat,
+.rank-item,
+.lookup-card,
+.day-card,
+.sim-item {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.hero-feat:hover,
+.lookup-card:hover,
+.day-card:hover,
+.sim-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+.rank-item:hover {
+  transform: translateX(4px);
+  border-color: var(--primary);
+}
+
+/* Staggered entrance animations */
+.hero-feat {
+  animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-feat:nth-child(2) { animation-delay: 0.08s; }
+.hero-feat:nth-child(3) { animation-delay: 0.16s; }
+.hero-feat:nth-child(4) { animation-delay: 0.24s; }
+
+.auth-card {
+  animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.view.active .kpi-card {
+  animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.view.active .kpi-card:nth-child(2) { animation-delay: 0.06s; }
+.view.active .kpi-card:nth-child(3) { animation-delay: 0.12s; }
+.view.active .kpi-card:nth-child(4) { animation-delay: 0.18s; }
+
+.view.active .card,
+.view.active .day-card,
+.view.active .lookup-card {
+  animation: cardRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animated SVG chart bars, donut ring & radar polygon */
+.chart-bar-fill {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: barGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes barGrow {
+  from { transform: scaleY(0.05); opacity: 0.3; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.radar-area {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarBloom 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes radarBloom {
+  from { transform: scale(0.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.donut-seg {
+  animation: fadeInSoft 0.6s ease both;
+}
+@keyframes fadeInSoft {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Smooth animated progress bar fills */
+.rank-bar-fill {
+  transform-origin: left center;
+  animation: fillSweep 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fillSweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Chat bubble entrance pop */
+.msg {
+  animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hide drifting orbs when printing PDF report */
+@media print {
+  .bg-orbs { display: none !important; }
+}
+
+/* Respect accessibility motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .brand-mark-lg .brand-icon,
+  .status-dot::after,
+  .hero-feat,
+  .auth-card,
+  .view.active .kpi-card,
+  .view.active .card,
+  .view.active .day-card,
+  .view.active .lookup-card,
+  .chart-bar-fill,
+  .radar-area,
+  .donut-seg,
+  .rank-bar-fill,
+  .msg {
+    animation: none !important;
+    transition: none !important;
+  }
+}
