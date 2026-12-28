@@ -434,10 +434,10 @@ input:focus, select:focus, textarea:focus {
 }
 .nav-list {
   flex: 1;
-  padding: 12px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   overflow-y: auto;
 }
 .nav-item {
@@ -446,9 +446,9 @@ input:focus, select:focus, textarea:focus {
   background: transparent;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: 0.91rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border-radius: var(--radius-xs);
   display: flex;
   align-items: center;
