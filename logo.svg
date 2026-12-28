@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="epBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="52%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <linearGradient id="epSheen" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded squircle badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#epBg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.5" fill="url(#epSheen)" />
+
+  <!-- Graduation cap (Edu) -->
+  <path d="M32 14L12 23.5L32 33L52 23.5L32 14Z" fill="#ffffff" fill-opacity="0.96" />
+  <path d="M19 27.6V35.2C19 35.2 24.4 39.2 32 39.2C39.6 39.2 45 35.2 45 35.2V27.6L32 33.8L19 27.6Z" fill="#ffffff" fill-opacity="0.82" />
+  <!-- Tassel -->
+  <path d="M50 24.8V36" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="50" cy="37.2" r="2.1" fill="#fde68a" />
+
+  <!-- Performance pulse line (Pulse) -->
+  <path d="M14 49H22.5L26.8 42.5L31.4 53L36.8 44L40.6 49H50" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Subtle AI Spark -->
+  <path d="M47 13L48.1 16.2L51.3 17.3L48.1 18.4L47 21.6L45.9 18.4L42.7 17.3L45.9 16.2L47 13Z" fill="#fef08a" />
+</svg>
