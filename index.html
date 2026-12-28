@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EduPulse AI — Student Performance Analyzer</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg?v=5" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=6" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- ========== LIVE ANIMATED AURORA ORBS & NEURAL PARTICLES ========== -->
@@ -166,6 +166,9 @@
         </button>
         <button class="nav-item" data-view="report">
           <span class="nav-ico">📄</span><span>Report Card</span>
+        </button>
+        <button class="nav-item" data-view="info">
+          <span class="nav-ico">ℹ️</span><span>More Info</span>
         </button>
       </nav>
 
@@ -589,6 +592,132 @@
 
           <article id="reportCardSheet" class="report-sheet"></article>
         </section>
+
+        <!-- ========== VIEW: MORE INFO / ABOUT ========== -->
+        <section id="view-info" class="view">
+          <div class="card info-hero">
+            <div class="brand-mark brand-mark-lg">
+              <span class="brand-icon" aria-hidden="true">
+                <img src="logo.svg?v=6" alt="EduPulse AI Logo" />
+              </span>
+              <div>
+                <h3 style="font-size:1.45rem;letter-spacing:-0.02em">EduPulse <span style="color:var(--primary)">AI</span></h3>
+                <p class="card-sub">Student Performance Analyzer &amp; Smart AI Study Assistant</p>
+              </div>
+            </div>
+            <p class="info-lead">
+              Built as a <strong>College Exhibition Project</strong> to help school and college students easily save their marks,
+              track exam-by-exam growth, identify their strongest and weakest subjects, and turn weak scores into a clear, personalized study plan with AI guidance.
+            </p>
+            <div class="info-pills">
+              <span class="badge badge-good">170+ Subjects + Custom Typing</span>
+              <span class="badge badge-excellent">50+ Exam Options</span>
+              <span class="badge badge-average">Offline-Safe AI + Gemini Ready</span>
+              <span class="badge badge-good">Live Interactive Charts</span>
+              <span class="badge badge-excellent">Saved Multi-User Accounts</span>
+            </div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>What This Website Is Built For</h3>
+                  <p class="card-sub">Core goals &amp; features designed for students and educators</p>
+                </div>
+              </div>
+              <div class="info-feature-list">
+                <div class="info-feat-item">
+                  <span class="info-feat-ico">🔐</span>
+                  <div>
+                    <strong>Personal Saved Accounts</strong>
+                    <p>Students can register, log in securely (SHA-256 salted hashing), and revisit all saved marks, timetables, and AI chat history anytime.</p>
+                  </div>
+                </div>
+                <div class="info-feat-item">
+                  <span class="info-feat-ico">📝</span>
+                  <div>
+                    <strong>Flexible Marks &amp; Subject Entry</strong>
+                    <p>Covers 170+ school, +2, science, arts, commerce, and engineering subjects (Maths, Physics, Chemistry, Botany, Zoology, CS, etc.) plus instant custom subject typing and 50+ exam tags like Semester &amp; Mains.</p>
+                  </div>
+                </div>
+                <div class="info-feat-item">
+                  <span class="info-feat-ico">🔎</span>
+                  <div>
+                    <strong>Instant Result Calculator &amp; Lookup</strong>
+                    <p>Search any single or multiple subjects to immediately calculate exact <strong>Total Marks</strong>, <strong>Average</strong>, <strong>Percentage</strong>, and <strong>Grade</strong>.</p>
+                  </div>
+                </div>
+                <div class="info-feat-item">
+                  <span class="info-feat-ico">📊</span>
+                  <div>
+                    <strong>Visual Analytics &amp; Weak-Area Detection</strong>
+                    <p>Interactive Bar, Trend Line, Grade Donut, and Strengths Radar charts automatically highlight your <strong>Best Marks</strong> and <strong>Weak Subjects</strong>.</p>
+                  </div>
+                </div>
+                <div class="info-feat-item">
+                  <span class="info-feat-ico">🤖</span>
+                  <div>
+                    <strong>AI Study Assistant &amp; Smart Timetable</strong>
+                    <p>Gives personalized improvement tips based on your actual scores and builds a 7-day checkable study timetable weighted heavily toward weaker subjects.</p>
+                  </div>
+                </div>
+                <div class="info-feat-item">
+                  <span class="info-feat-ico">🎯</span>
+                  <div>
+                    <strong>What-If Simulator &amp; PDF Report Card</strong>
+                    <p>Slide subject scores to test target goals and print a clean, PDF-ready report card in one click.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-col">
+              <div class="card info-contact-card">
+                <div class="card-head">
+                  <div>
+                    <h3>Developer &amp; Contact</h3>
+                    <p class="card-sub">Have feedback, suggestions, or questions?</p>
+                  </div>
+                </div>
+                <div class="contact-profile">
+                  <div class="contact-avatar">A</div>
+                  <div>
+                    <strong>Akhil K S</strong>
+                    <span>Creator &amp; Developer • EduPulse AI</span>
+                  </div>
+                </div>
+
+                <div class="contact-rows">
+                  <div class="contact-row">
+                    <span class="contact-label">Email</span>
+                    <a id="contactEmailLink" href="mailto:akhilks0777@gmail.com" class="contact-value">akhilks0777@gmail.com</a>
+                  </div>
+                  <div class="contact-row">
+                    <span class="contact-label">Project Repo</span>
+                    <a href="https://github.com/akhilzord-cyber/Student-Performance-Analyzer" target="_blank" rel="noopener noreferrer" class="contact-value">GitHub • Student-Performance-Analyzer ↗</a>
+                  </div>
+                </div>
+
+                <div class="btn-row-wrap mt-12">
+                  <button type="button" id="copyEmailBtn" class="btn btn-primary btn-sm">📋 Copy Email</button>
+                  <a href="mailto:akhilks0777@gmail.com?subject=EduPulse%20AI%20Feedback" class="btn btn-outline btn-sm">✉️ Send Email</a>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>Exhibition Tech Stack</h3>
+                <p class="card-sub">Lightweight, fast, and 100% offline-ready</p>
+                <div class="snapshot-list">
+                  <div class="snapshot-row"><span>Frontend</span><strong>HTML5 • CSS3 Glassmorphism • JS</strong></div>
+                  <div class="snapshot-row"><span>Visuals</span><strong>Custom SVG Charts + Live Canvas</strong></div>
+                  <div class="snapshot-row"><span>Auth &amp; Storage</span><strong>Web Crypto SHA-256 • LocalStorage</strong></div>
+                  <div class="snapshot-row"><span>AI Engine</span><strong>Offline Analytics AI + Gemini API</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -651,11 +780,11 @@
   </div>
 
   <!-- Scripts (ordered cleanly for zero-build offline loading) -->
-  <script src="particles.js?v=5"></script>
-  <script src="subjects.js?v=5"></script>
-  <script src="storage.js?v=5"></script>
-  <script src="charts.js?v=5"></script>
-  <script src="ai-engine.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="particles.js?v=6"></script>
+  <script src="subjects.js?v=6"></script>
+  <script src="storage.js?v=6"></script>
+  <script src="charts.js?v=6"></script>
+  <script src="ai-engine.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

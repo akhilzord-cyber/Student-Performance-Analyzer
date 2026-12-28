@@ -18,7 +18,8 @@
     assistant: { title: "AI Study Assistant", sub: "Personalized guidance powered by your saved marks" },
     timetable: { title: "Study Timetable", sub: "AI-generated weekly schedule prioritizing weaker subjects" },
     simulator: { title: "What-If Simulator", sub: "Test target scores & see how your overall result changes" },
-    report: { title: "Report Card", sub: "Printable PDF-ready academic summary & AI action plan" }
+    report: { title: "Report Card", sub: "Printable PDF-ready academic summary & AI action plan" },
+    info: { title: "More Info", sub: "About EduPulse AI, purpose & developer contact" }
   };
 
   let state = {
@@ -84,6 +85,7 @@
     bindSimulatorEvents();
     bindReportEvents();
     bindSettingsEvents();
+    bindInfoEvents();
 
     const existing = getCurrentUser();
     if (existing) {
@@ -1163,6 +1165,21 @@
     $("setGeminiKey").value = s.geminiApiKey || "";
     $("setGeminiModel").value = s.geminiModel || "gemini-2.5-flash";
     $("settingsModal").classList.remove("hidden");
+  }
+
+  /* ==================== MORE INFO ==================== */
+  function bindInfoEvents() {
+    const copyBtn = $("copyEmailBtn");
+    if (!copyBtn) return;
+    copyBtn.addEventListener("click", async () => {
+      const email = "akhilks0777@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        toast(`Copied ${email}!`, "success");
+      } catch {
+        toast(`Email: ${email}`);
+      }
+    });
   }
 
   /* ==================== HELPERS ==================== */
