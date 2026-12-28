@@ -1416,11 +1416,20 @@ input:focus, select:focus, textarea:focus {
   pointer-events: none;
 }
 
+.bg-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
 .orb {
   position: absolute;
   border-radius: 999px;
-  filter: blur(54px);
-  opacity: 0.62;
+  filter: blur(42px);
+  opacity: 0.72;
   will-change: transform;
 }
 
@@ -1429,8 +1438,8 @@ input:focus, select:focus, textarea:focus {
   height: 440px;
   top: -110px;
   left: -90px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.72), rgba(79, 70, 229, 0.1) 70%);
-  animation: orbFloatA 16s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.8), rgba(79, 70, 229, 0.14) 70%);
+  animation: orbFloatA 9s ease-in-out infinite alternate;
 }
 
 .orb-2 {
@@ -1438,8 +1447,8 @@ input:focus, select:focus, textarea:focus {
   height: 420px;
   top: 8%;
   right: -110px;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.68), rgba(56, 189, 248, 0.08) 70%);
-  animation: orbFloatB 20s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.76), rgba(56, 189, 248, 0.12) 70%);
+  animation: orbFloatB 11s ease-in-out infinite alternate;
 }
 
 .orb-3 {
@@ -1447,8 +1456,8 @@ input:focus, select:focus, textarea:focus {
   height: 460px;
   bottom: -140px;
   right: 12%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.58), rgba(16, 185, 129, 0.08) 70%);
-  animation: orbFloatC 22s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.68), rgba(16, 185, 129, 0.12) 70%);
+  animation: orbFloatC 12s ease-in-out infinite alternate;
 }
 
 .orb-4 {
@@ -1456,8 +1465,8 @@ input:focus, select:focus, textarea:focus {
   height: 360px;
   bottom: -60px;
   left: 6%;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.44), rgba(168, 85, 247, 0.08) 70%);
-  animation: orbFloatD 18s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.56), rgba(168, 85, 247, 0.12) 70%);
+  animation: orbFloatD 10s ease-in-out infinite alternate;
 }
 
 [data-theme="dark"] .orb {
@@ -1643,28 +1652,8 @@ input:focus, select:focus, textarea:focus {
   animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Hide drifting orbs when printing PDF report */
+/* Hide drifting orbs & particles when printing PDF report */
 @media print {
-  .bg-orbs { display: none !important; }
-}
-
-/* Respect accessibility motion preference */
-@media (prefers-reduced-motion: reduce) {
-  .orb,
-  .brand-mark-lg .brand-icon,
-  .status-dot::after,
-  .hero-feat,
-  .auth-card,
-  .view.active .kpi-card,
-  .view.active .card,
-  .view.active .day-card,
-  .view.active .lookup-card,
-  .chart-bar-fill,
-  .radar-area,
-  .donut-seg,
-  .rank-bar-fill,
-  .msg {
-    animation: none !important;
-    transition: none !important;
-  }
+  .bg-orbs,
+  .bg-particles { display: none !important; }
 }
